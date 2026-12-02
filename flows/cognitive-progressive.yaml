@@ -1,0 +1,190 @@
+id: cognitive-progressive
+version: "2.0.0"
+name: Cognitive Progressive Design & Presentation Workflow
+description: Readiness-level adaptive workflow (L0..L4) with verb-first skills, non-overlapping quality triad, Async HITL gates, disjoint multi-agent ownership, and sub-millisecond MICRO_POLISH fast-path.
+
+logical_uris:
+  project_specs: "cowok://projects/{project}/specs/{specKey}"
+  craft_lessons: "cowok://design-craft/lessons/{slug}"
+  skills: "cowok://skills/{slug}"
+  workspace_specs_dir: ".cowok-design/specs/"
+
+governance:
+  disjoint_file_ownership: true
+  auditor_read_only: true
+  builder_auditor_separation: strict
+  craft_precedence:
+    - "Confirmed Project Spec SSOT"
+    - "User Locked Receipt"
+    - "creative-direction Anti-Template Baseline"
+  hitl_bypass_policy:
+    default: forbid_unconfirmed_gate_advance
+    auto_pilot_flag: "--auto-pilot"
+    auto_pilot_requires_heritage_pack: true
+    reject_auto_pilot_without_heritage_pack: true
+  theme_modes_policy:
+    hardcoded_defaults: false
+    user_driven_only: true
+    pattern: "^[a-z0-9][a-z0-9-]{0,31}$"
+
+entry_modes:
+  GREENFIELD:
+    start_phase: 0
+    phases: [0, 1, 2, 3, 4]
+    spawn_subagents: true
+    max_agents: 5
+    gates: [GATE_1_SKETCH, GATE_2_BRAND, GATE_3_APPROVE_V1]
+  ADD_FEATURE:
+    start_phase: 1
+    phases: [1, 3, 4]
+    spawn_subagents: true
+    max_agents: 3
+    requires_existing_brand: true
+    gates: [GATE_1_SKETCH, GATE_3_APPROVE_V1]
+  REVAMP:
+    start_phase: 2
+    phases: [2, 3, 4]
+    spawn_subagents: true
+    max_agents: 4
+    gates: [GATE_2_BRAND, GATE_3_APPROVE_V1]
+  MICRO_POLISH:
+    start_phase: 3
+    phases: [3]
+    spawn_subagents: false
+    max_agents: 1
+    execution_strategy: single-agent-fast-path
+    target_latency_ms: 1
+    direct_tool: de-patch-dom
+    gates: []
+  DECK_FROM_APP:
+    start_phase: 0
+    phases: [0, 2, 3, 4]
+    output_track: presentation-16-9
+    spawn_subagents: true
+    max_agents: 4
+    gates: [GATE_2_BRAND, GATE_3_APPROVE_V1]
+
+hitl_gates:
+  GATE_1_SKETCH:
+    after_readiness: L1
+    mode: async_suspend_resume
+    prompt: "Review monochrome structural sketch, E2E user flows, early simulate-user findings, and microcopy before brand styling."
+    skippable_only_with: "--auto-pilot + heritagePackId"
+  GATE_2_BRAND:
+    after_readiness: L2
+    mode: async_suspend_resume
+    prompt: "Review custom themeModes OKLCH palette, typography, locked UX patterns, and reference design contract."
+    skippable_only_with: "--auto-pilot + heritagePackId"
+  GATE_3_APPROVE_V1:
+    after_readiness: L4
+    mode: async_suspend_resume
+    prompt: "Review 6-tool QC audit report, nonlinear user simulation, E1..E6 edge-case checks, and final handoff package."
+    skippable_only_with: "--auto-pilot + heritagePackId"
+
+readiness_levels:
+  - id: L0
+    index: 0
+    title: Frame Intent & Surface Unknowns
+    owner_agent: flow-architect
+    skills:
+      - frame-intent
+      - surface-unknowns
+      - business-requirements-distiller
+    tools:
+      - de-phase-router
+      - de-intake
+    write_scope:
+      - "cowok://projects/{project}/specs/01_PRODUCT_BRIEF.md"
+      - ".cowok-design/specs/01_PRODUCT_BRIEF.md"
+    hitl_gate_after: NONE
+
+  - id: L1
+    index: 1
+    title: Map Userflow, Simulate Users & Guard Edge Cases
+    owner_agent: flow-architect
+    skills:
+      - map-userflow
+      - surface-unknowns
+      - simulate-user
+      - guard-edge-cases
+      - sketch-monochrome
+      - ux-microcopy-and-i18n
+    tools:
+      - de-scan-sketch
+    write_scope:
+      - "cowok://projects/{project}/specs/03_UX_FLOW.md"
+      - ".cowok-design/specs/03_UX_FLOW.md"
+      - "sketches/**"
+    hitl_gate_after: GATE_1_SKETCH
+
+  - id: L2
+    index: 2
+    title: Direct Brand Style & Lock UX Patterns
+    owner_agent: brand-stylist
+    skills:
+      - direct-brand-style
+      - surface-unknowns
+      - oklch-palette
+      - typography
+      - reference-design-contract
+      - creative-direction
+    tools:
+      - de-tokens-oklch
+      - de-brand-preview
+      - de-extract-contract
+    write_scope:
+      - "cowok://projects/{project}/specs/02_BRAND_IDENTITY.md"
+      - "cowok://projects/{project}/specs/04_DESIGN_TOKENS.md"
+      - ".cowok-design/specs/02_BRAND_IDENTITY.md"
+      - ".cowok-design/specs/04_DESIGN_TOKENS.md"
+      - ".cowok-design/tokens/**"
+    hitl_gate_after: GATE_2_BRAND
+
+  - id: L3
+    index: 3
+    title: Craft Screen, Tactile Polish & Responsive Proof
+    owner_agent: ui-crafter
+    skills:
+      - craft-screen
+      - creative-direction
+      - guard-edge-cases
+      - impeccable-polish
+      - dashboard-ux
+      - stageshow-slide
+      - responsive-and-a11y-craft
+      - data-viz-storyteller
+    tools:
+      - de-patch-dom
+    write_scope:
+      - "cowok://projects/{project}/specs/05_SCREEN_SPECS.md"
+      - "cowok://projects/{project}/specs/06_DATA_CONTRACT.md"
+      - "cowok://projects/{project}/specs/07_COMPONENT_REGISTRY.md"
+      - "cowok://projects/{project}/specs/08_INTERACTION_STATES.md"
+      - ".cowok-design/specs/05_SCREEN_SPECS.md"
+      - ".cowok-design/specs/06_DATA_CONTRACT.md"
+      - ".cowok-design/specs/07_COMPONENT_REGISTRY.md"
+      - ".cowok-design/specs/08_INTERACTION_STATES.md"
+      - "screens/**"
+      - "slides/**"
+      - "components/**"
+    hitl_gate_after: NONE
+
+  - id: L4
+    index: 4
+    title: Verify Handoff & Independent Audit
+    owner_agent: design-auditor
+    read_only: true
+    skills:
+      - verify-handoff
+      - simulate-user
+      - guard-edge-cases
+      - self-healing-eval-gate
+    tools:
+      - qc-a11y-contrast
+      - qc-anti-slop-linter
+      - qc-layout-overflow
+      - qc-chart-and-data
+      - qc-spec-parity
+      - qc-popular-coverage
+    write_scope: []
+    hitl_gate_after: GATE_3_APPROVE_V1

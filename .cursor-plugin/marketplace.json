@@ -1,0 +1,19 @@
+{
+  "name": "cowok-design-craft-cursor-marketplace",
+  "owner": {
+    "name": "Cowok AI",
+    "url": "https://github.com/cowok-ai/design-craft"
+  },
+  "version": "1.0.0",
+  "plugins": [
+    {
+      "name": "design-craft",
+      "displayName": "Design Craft Operating Kit",
+      "source": "./",
+      "version": "1.0.0",
+      "license": "MIT",
+      "category": "design",
+      "description": "Cognitive Progressive Design & Presentation Operating Kit for AI Agents (Verb-First Workflow, Non-Overlapping Triad, Business & Craft Skills, Portable Builder & QC/Audit Tools, Multi-Agent Pack & MCP)"
+    }
+  ]
+}

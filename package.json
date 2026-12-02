@@ -1,0 +1,65 @@
+{
+  "name": "design-craft",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Standalone Cognitive Progressive Design & Presentation Operating Kit (agentskills.io/v1)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cowok-ai/design-craft.git"
+  },
+  "keywords": [
+    "design-craft",
+    "agentskills",
+    "mcp",
+    "ui-ux",
+    "oklch",
+    "accessibility",
+    "microinteractions",
+    "claude-plugin",
+    "cursor-plugin"
+  ],
+  "bin": {
+    "design-craft": "./bin/design-craft.mjs",
+    "design-craft-mcp": "./mcp/server.mjs"
+  },
+  "exports": {
+    ".": "./plugin.json",
+    "./plugin.json": "./plugin.json",
+    "./builder-tools": "./engine/builder-tools.mjs",
+    "./qc-tools": "./engine/qc-tools.mjs",
+    "./mcp": "./mcp/server.mjs",
+    "./cli": "./bin/design-craft.mjs"
+  },
+  "files": [
+    ".claude-plugin/",
+    ".cursor-plugin/",
+    ".mcp.json",
+    "CHANGELOG.md",
+    "GEMINI.md",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    "THIRD_PARTY_NOTICES.md",
+    "agents/",
+    "bin/",
+    "catalogs/",
+    "engine/",
+    "flows/",
+    "gemini-extension.json",
+    "lessons/",
+    "manifest.mcpb.json",
+    "mcp/",
+    "optional-packs/",
+    "plugin.json",
+    "references/",
+    "rubrics/",
+    "server.json",
+    "skills/",
+    "templates/"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {}
+}
