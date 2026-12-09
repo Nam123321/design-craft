@@ -45,6 +45,7 @@
     "bin/",
     "catalogs/",
     "engine/",
+    "evals/",
     "flows/",
     "gemini-extension.json",
     "lessons/",
